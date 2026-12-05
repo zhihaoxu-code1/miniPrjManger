@@ -37,3 +37,6 @@ docker run -d --name mini-project-manager --restart unless-stopped \
 ```
 
 用 HTTPS 反向代理转发到 `127.0.0.1:3000`。镜像默认使用 Secure Cookie。只在本地通过 HTTP 试跑容器时，可以在 `docker run` 加上 `-e SECURE_COOKIES=0`。部署到公网时，在代理层对注册和登录接口配置限流。使用单实例和持久化卷，并在升级前对 SQLite 做一致性备份，例如先停止服务再备份整个卷。
+
+
+有问题联系18757550542
