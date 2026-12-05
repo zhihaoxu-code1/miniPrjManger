@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Project Manager</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <template id="brand"><div class="brand"><span aria-hidden="true">▦</span> Mini Project Manager</div></template>
+  <section id="auth" class="auth" hidden>
+    <div class="brand-slot"></div>
+    <h1 id="auth-title">登录</h1>
+    <form id="auth-form">
+      <label>邮箱<input type="email" name="email" maxlength="254" autocomplete="email" required></label>
+      <label>密码<input type="password" name="password" minlength="8" maxlength="128" autocomplete="current-password" required></label>
+      <p class="error" role="alert"></p>
+      <button class="primary" type="submit">登录</button>
+    </form>
+    <button class="link" id="auth-toggle" type="button">创建账号</button>
+  </section>
+  <div id="workspace" class="shell" hidden>
+    <aside>
+      <div class="brand-slot"></div>
+      <div class="sidebar-title"><h2>我的项目</h2><button id="new-project" class="icon" aria-label="新建项目" title="新建项目">＋</button></div>
+      <nav id="projects" aria-label="项目"></nav>
+      <div class="account"><span id="account-email"></span><button id="logout" class="link">退出</button></div>
+    </aside>
+    <main>
+      <p id="notice" class="error" role="alert" hidden></p>
+      <section id="empty" class="empty" hidden>
+        <h1>我的工作台</h1><p>创建第一个项目，开始安排任务。</p><button class="primary" id="first-project">＋ 新建项目</button>
+      </section>
+      <section id="project" hidden>
+        <div class="kicker">项目看板</div>
+        <header class="project-header">
+          <div><h1 id="project-name"></h1><p id="project-description"></p></div>
+          <div class="actions"><button id="edit-project">编辑项目</button><button id="add-task" class="primary">＋ 新建任务</button></div>
+        </header>
+        <div class="overview"><div><span>任务总数</span><strong id="total">0</strong></div><div><span>进行中</span><strong id="in-progress">0</strong></div><div><span>完成进度</span><strong id="progress">0%</strong></div></div>
+        <div class="board" id="board" aria-label="任务看板"></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="editor">
+    <form id="edit-form">
+      <header class="dialog-header"><h2 id="editor-title"></h2><button type="button" id="close-editor" class="icon" aria-label="关闭">×</button></header>
+      <div id="editor-fields"></div>
+      <p class="error" role="alert"></p>
+      <footer><button type="button" id="delete-item" class="danger">删除</button><button type="submit" class="primary">保存</button></footer>
+    </form>
+  </dialog>
+  <template id="project-fields">
+    <label>项目名称<input name="name" maxlength="80" required></label>
+    <label>项目说明<textarea name="description" maxlength="500" rows="3"></textarea></label>
+  </template>
+  <template id="task-fields">
+    <label>任务标题<input name="title" maxlength="100" required></label>
+    <label>备注<textarea name="notes" maxlength="2000" rows="3"></textarea></label>
+    <div class="field-pair">
+      <label>状态<select name="status"><option value="todo">Todo · 待办</option><option value="doing">Doing · 进行中</option><option value="done">Done · 已完成</option></select></label>
+      <label>优先级<select name="priority"><option value="low">低</option><option value="medium">中</option><option value="high">高</option></select></label>
+    </div>
+    <label>截止日期<input type="date" name="dueDate" max="9999-12-31"></label>
+  </template>
+</body>
+</html>
